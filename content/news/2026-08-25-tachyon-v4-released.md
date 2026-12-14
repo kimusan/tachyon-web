@@ -33,7 +33,6 @@ Security has been elevated across all layers:
 With v4.0, release packages are automatically published for every environment:
 * Official Docker containers on GitHub Container Registry (`ghcr.io/kimusan/tachyon:latest`)
 * Debian & Ubuntu packages (`.deb`)
-* RHEL, Fedora, AlmaLinux packages (`.rpm`)
 * Nextcloud & ownCloud app packages
 * Standard `.tar.gz` and `.zip` deployment archives
 

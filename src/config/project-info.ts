@@ -9,7 +9,7 @@ export interface ReleaseAsset {
   name: string;
   downloadUrl: string;
   size: string;
-  type: 'tar' | 'zip' | 'deb' | 'rpm' | 'nextcloud' | 'owncloud' | 'plugin' | 'other';
+  type: 'tar' | 'zip' | 'deb' | 'nextcloud' | 'owncloud' | 'plugin' | 'other';
 }
 
 export interface ReleaseInfo {
@@ -206,18 +206,11 @@ docker run -d \\
   ghcr.io/kimusan/tachyon:latest`,
   
   debian: `# Download and install the latest .deb package on Debian/Ubuntu
-wget https://github.com/kimusan/Tachyon/releases/latest/download/tachyon_latest_all.deb
-sudo apt install ./tachyon_latest_all.deb
+wget https://github.com/kimusan/Tachyon/releases/latest/download/tachyon-webmail_latest_all.deb
+sudo apt install ./tachyon-webmail_latest_all.deb
 
 # Verify PHP 8.2+ requirement and reload web server
 sudo systemctl reload nginx # or apache2`,
-
-  rpm: `# Download and install the latest .rpm package on RHEL/Fedora/CentOS/AlmaLinux
-wget https://github.com/kimusan/Tachyon/releases/latest/download/tachyon_latest_all.rpm
-sudo dnf install ./tachyon_latest_all.rpm # or sudo rpm -Uvh ./tachyon_latest_all.rpm
-
-# Verify PHP 8.2+ requirement and reload web server
-sudo systemctl reload nginx # or httpd`,
 
   tarball: `# Download and extract the latest release archive
 cd /var/www/html

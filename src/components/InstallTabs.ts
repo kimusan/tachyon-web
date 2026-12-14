@@ -1,7 +1,7 @@
 import { icons } from '../assets/icons';
 import { INSTALL_SNIPPETS, ReleaseInfo, FALLBACK_RELEASE, PROJECT_CONFIG } from '../config/project-info';
 
-type InstallTabKey = 'docker' | 'debian' | 'rpm' | 'tarball' | 'nextcloud';
+type InstallTabKey = 'docker' | 'debian' | 'tarball' | 'nextcloud';
 
 export class InstallTabsComponent {
   private activeTab: InstallTabKey = 'docker';
@@ -23,7 +23,6 @@ export class InstallTabsComponent {
     const tabs: { key: InstallTabKey; label: string; icon: string }[] = [
       { key: 'docker', label: 'Docker Container', icon: icons.packageIcon('w-4 h-4') },
       { key: 'debian', label: 'Debian / Ubuntu (.deb)', icon: icons.server('w-4 h-4') },
-      { key: 'rpm', label: 'RHEL / Fedora (.rpm)', icon: icons.cpu('w-4 h-4') },
       { key: 'tarball', label: 'Manual Archive (.tar.gz)', icon: icons.terminal('w-4 h-4') },
       { key: 'nextcloud', label: 'Nextcloud App', icon: icons.layers('w-4 h-4') },
     ];
@@ -121,19 +120,11 @@ docker run -d \\
 
       case 'debian':
         return `# Download and install the latest .deb package on Debian/Ubuntu (${rawVersion})
-wget https://github.com/${PROJECT_CONFIG.githubRepo}/releases/latest/download/tachyon_latest_all.deb
-sudo apt install ./tachyon_latest_all.deb
+wget https://github.com/${PROJECT_CONFIG.githubRepo}/releases/latest/download/tachyon-webmail_latest_all.deb
+sudo apt install ./tachyon-webmail_latest_all.deb
 
 # Verify PHP 8.2+ requirement and reload web server
 sudo systemctl reload nginx # or apache2`;
-
-      case 'rpm':
-        return `# Download and install the latest .rpm package on RHEL/Fedora/CentOS/AlmaLinux (${rawVersion})
-wget https://github.com/${PROJECT_CONFIG.githubRepo}/releases/latest/download/tachyon_latest_all.rpm
-sudo dnf install ./tachyon_latest_all.rpm # or sudo rpm -Uvh ./tachyon_latest_all.rpm
-
-# Verify PHP 8.2+ requirement and reload web server
-sudo systemctl reload nginx # or httpd`;
 
       case 'tarball':
         return `# Download and extract the latest release archive (${rawVersion})
